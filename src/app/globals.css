@@ -27,9 +27,3 @@
   color: var(--color-cafe);
 }
 
-/* Estado inicial da abertura antes do JS (evita piscar o conteúdo antes da revelação). */
-@media (prefers-reduced-motion: no-preference) {
-  .intro-foto { clip-path: inset(100% 0 0 0); }
-  .intro-l { transform: translateY(110%); }
-  .intro-sub { opacity: 0; visibility: hidden; }
-}

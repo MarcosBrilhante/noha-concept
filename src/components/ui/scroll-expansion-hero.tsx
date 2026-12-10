@@ -95,8 +95,8 @@ export default function ScrollExpandMedia({
               <span className="sem-r block italic">{rest.join(" ")}</span>
             </h2>
           )}
-          {date && <p className="sem-l mt-6 text-[13px] uppercase tracking-[0.18em] text-marfim/80">{date}</p>}
-          {scrollToExpand && <p className="sem-r text-[13px] text-marfim/70">{scrollToExpand}</p>}
+          {date && <p className="sem-l mt-6 px-6 text-[11px] uppercase tracking-[0.14em] text-marfim/80 sm:text-[13px] sm:tracking-[0.18em]">{date}</p>}
+          {scrollToExpand && <p className="sem-r text-[13px] text-marfim/70 motion-reduce:hidden">{scrollToExpand}</p>}
         </div>
       </section>
 
