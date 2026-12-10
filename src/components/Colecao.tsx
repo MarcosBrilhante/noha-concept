@@ -1,70 +1,39 @@
-"use client";
+import { COLECAO } from "@/data/marca";
 
-import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { COLECAO } from "@/data/colecao";
+// Quatro linhas atuais, com as fotos de campanha no tamanho real (sem recorte de fundo, sem ampliar).
+const SPAN = ["md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"];
 
-// Coleção: uma peça por linha. Cada linha se desdobra (clip-path) conforme entra, como um mapa abrindo.
 export default function Colecao() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>(".linha").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { clipPath: "inset(0% 0% 100% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%", end: "top 35%", scrub: 1 } },
-          );
-          gsap.fromTo(el.querySelector(".peca"), { yPercent: 18 }, { yPercent: 0, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%", end: "top 35%", scrub: 1 } });
-        });
-      });
-    },
-    { scope: root },
-  );
-
   return (
-    <section ref={root} aria-labelledby="colecao-titulo" className="px-[5vw] py-[18vh]">
-      <header className="mb-[8vh] flex items-end justify-between gap-6 border-b border-marfim/15 pb-6">
-        <h2 id="colecao-titulo" className="font-serif font-light leading-none" style={{ fontSize: "clamp(40px, 6vw, 104px)" }}>
+    <section aria-labelledby="colecao-t" className="px-[5vw] py-[16vh]">
+      <header className="mb-[10vh] flex flex-wrap items-end justify-between gap-6 border-b border-marfim/15 pb-6">
+        <h2 id="colecao-t" className="font-serif font-light leading-none" style={{ fontSize: "clamp(40px, 6vw, 104px)" }}>
           A coleção
         </h2>
-        <p className="max-w-[30ch] text-right text-[13px] text-marfim/60">Uma peça de cada linha. O resto mora na loja.</p>
+        <p className="font-serif text-[clamp(18px,1.6vw,24px)] font-light italic text-marfim/70">Novas versões. Mesmo DNA.</p>
       </header>
 
-      <ol className="divide-y divide-marfim/15">
+      <ul className="grid gap-x-[4vw] gap-y-[10vh] md:grid-cols-12 md:items-end">
         {COLECAO.map((p, i) => (
-          <li key={p.nome} className="linha">
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noopener"
-              className="group grid grid-cols-1 items-center gap-6 py-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro md:grid-cols-12 md:gap-8"
-            >
-              <span className="text-[12px] uppercase tracking-[0.18em] text-marfim/50 md:col-span-2">
-                0{i + 1} · {p.categoria}
-              </span>
-              <span className="md:col-span-5">
+          <li key={p.nome} className={SPAN[i]}>
+            <a href={p.url} target="_blank" rel="noopener" className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ouro">
+              <div className="overflow-hidden rounded-sm bg-cafe-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.img} alt={`${p.nome}, ${p.material}`} width={1600} height={800} loading="lazy" className="peca w-full drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)] transition-[translate] duration-300 ease-out group-hover:-translate-y-1" />
-              </span>
-              <span className="md:col-span-3">
-                <span className="block font-serif text-[clamp(28px,3vw,48px)] font-light leading-tight">{p.nome}</span>
-                <span className="mt-1 block text-[14px] text-marfim/60">{p.material}</span>
-                <span className="mt-4 flex items-center gap-3 text-[14px]">
-                  <span className="tabular-nums">{p.preco}</span>
-                  <span aria-hidden className="text-ouro transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
-                </span>
-              </span>
-              <span className="hidden overflow-hidden rounded-sm md:col-span-2 md:block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.uso} alt="" loading="lazy" className="aspect-[3/4] w-full object-cover opacity-80 grayscale-[0.3] transition-[opacity,filter] duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
-              </span>
+                <img src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy" className="w-full transition-[scale] duration-500 ease-out group-hover:scale-[1.03]" />
+              </div>
+              <div className="mt-5 flex items-start justify-between gap-6">
+                <div>
+                  <h3 className="font-serif text-[clamp(26px,2.6vw,42px)] font-light leading-none">{p.nome}</h3>
+                  <p className="mt-2 text-[13px] text-marfim/60">{p.linha}</p>
+                </div>
+                <p className="shrink-0 text-[14px] tabular-nums">
+                  {p.preco} <span aria-hidden className="ml-1 inline-block text-ouro transition-[translate] duration-200 ease-out group-hover:translate-x-1">↗</span>
+                </p>
+              </div>
             </a>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }

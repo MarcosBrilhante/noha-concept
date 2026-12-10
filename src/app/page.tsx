@@ -1,14 +1,20 @@
-import Palco from "@/components/Palco";
+import Abertura from "@/components/Abertura";
+import Origem from "@/components/Origem";
+import LinhaDoTempo from "@/components/LinhaDoTempo";
+import HomemModerno from "@/components/HomemModerno";
 import Colecao from "@/components/Colecao";
-import Campanha from "@/components/Campanha";
+import Numeros from "@/components/Numeros";
 import Fechamento from "@/components/Fechamento";
 
 export default function Home() {
   return (
     <main>
-      <Palco />
+      <Abertura />
+      <Origem />
+      <LinhaDoTempo />
+      <HomemModerno />
       <Colecao />
-      <Campanha />
+      <Numeros />
       <Fechamento />
     </main>
   );

@@ -1,28 +1,24 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import { KROMO } from "./kromo";
-import { COLECAO } from "./colecao";
+import { TEMPO, COLECAO } from "./marca";
 import { BENEFICIOS } from "./beneficios";
 
-const loja = (u: string) => u.startsWith("https://www.noha.store/");
 const existe = (img: string) => fs.existsSync(`public${img}`);
 
 describe("dados", () => {
-  it("Kromo: 6 versões, ids únicos, links da loja e imagens existentes", () => {
-    expect(KROMO).toHaveLength(6);
-    expect(new Set(KROMO.map((v) => v.id)).size).toBe(6);
-    for (const v of KROMO) {
-      expect(loja(v.url), v.id).toBe(true);
-      expect(existe(v.img), v.img).toBe(true);
-    }
+  it("Linha do tempo: anos em ordem, 2015 a 2025, imagens existentes", () => {
+    const anos = TEMPO.map((m) => Number(m.ano));
+    expect(anos[0]).toBe(2015);
+    expect(anos.at(-1)).toBe(2025);
+    expect([...anos].sort()).toEqual(anos);
+    for (const m of TEMPO) expect(existe(m.img), m.ano).toBe(true);
   });
 
-  it("Coleção: exatamente uma peça por categoria", () => {
-    expect(COLECAO.map((p) => p.categoria).sort()).toEqual(["Loafer", "Sandália", "Slip on", "Tênis"]);
+  it("Coleção: links da loja, preço no formato, imagens existentes", () => {
     for (const p of COLECAO) {
-      expect(loja(p.url), p.nome).toBe(true);
-      expect(existe(p.img) && existe(p.uso), p.nome).toBe(true);
+      expect(p.url.startsWith("https://www.noha.store/"), p.nome).toBe(true);
       expect(p.preco).toMatch(/^R\$ \d{3},\d{2}$/);
+      expect(existe(p.img), p.nome).toBe(true);
     }
   });
 
