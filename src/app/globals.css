@@ -1,17 +1,28 @@
 @import "tailwindcss";
 
-/* Provisório: tokens finais saem do prototype (Task 4). */
-:root {
-  --paper: #f1ebe1;
-  --ink: #1d1814;
+@theme {
+  --color-cafe: #1b120e;
+  --color-cafe-2: #2a1d17;
+  --color-marfim: #ece3d4;
+  --color-ouro: #c49a6c;
+  --font-serif: var(--font-serif-face), Georgia, serif;
+  --font-sans: var(--font-sans-face), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
+/* Fraunces no eixo macio e óptico alto: o que dá o "couro" à tipografia. */
+.font-serif {
+  font-variation-settings: "SOFT" 100, "opsz" 144;
 }
 
-body {
-  background: var(--paper);
-  color: var(--ink);
+/* Máscara de reveal com folga para acentos (Ê, Ã, Ç). */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.2em;
+  margin-top: -0.2em;
+}
+
+::selection {
+  background: var(--color-ouro);
+  color: var(--color-cafe);
 }

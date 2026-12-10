@@ -15,6 +15,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     const lenis = new Lenis({ autoRaf: false, smoothWheel: !reduce, syncTouch: !reduce });
 
     lenis.on("scroll", ScrollTrigger.update);
+    // Só em dev: permite que testes de navegador rolem por lenis.scrollTo.
+    if (process.env.NODE_ENV !== "production") (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
