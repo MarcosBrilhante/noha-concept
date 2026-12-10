@@ -5,6 +5,10 @@
   --color-cafe-2: #2a1d17;
   --color-marfim: #ece3d4;
   --color-ouro: #c49a6c;
+  /* Tema claro: creme da loja, texto café, bronze no lugar do ouro (contraste no claro). */
+  --color-fundo: #f4efe7;
+  --color-tinta: #1b120e;
+  --color-bronze: #8a5a2b;
   --font-serif: var(--font-serif-face), Georgia, serif;
   --font-sans: var(--font-sans-face), system-ui, sans-serif;
 }

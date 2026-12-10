@@ -15,9 +15,9 @@ export default function Abertura() {
   return (
     <div className="relative">
       <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-[5vw] pt-6 text-[11px] uppercase tracking-[0.18em] sm:text-[12px]">
-        <span className="text-marfim/70">Concept</span>
+        <span className="text-tinta/70">Concept</span>
         <span className="pl-[0.4em] text-[15px] tracking-[0.4em]">NOHA</span>
-        <a href="https://www.noha.store/" target="_blank" rel="noopener" className="text-marfim/70 transition-colors duration-200 hover:text-marfim">
+        <a href="https://www.noha.store/" target="_blank" rel="noopener" className="text-tinta/70 transition-colors duration-200 hover:text-tinta">
           Loja ↗
         </a>
       </header>
@@ -28,14 +28,15 @@ export default function Abertura() {
         title="Exclusividade a cada passo."
         date="Calçados masculinos · Recife, desde 2015"
         scrollToExpand="Role para entrar"
+        textBlend
         gallery={GALERIA}
       >
         <div className="mx-auto grid w-full max-w-[1300px] gap-12 pt-[8vh] md:grid-cols-12 md:items-center">
           <div className="md:col-span-6">
           <h1 className="font-serif font-light leading-[1.02]" style={{ fontSize: "clamp(44px, 5.6vw, 100px)" }}>
-            Nossos pés sabem aonde queremos <span className="italic text-ouro">chegar.</span>
+            Nossos pés sabem aonde queremos <span className="italic text-bronze">chegar.</span>
           </h1>
-          <p className="mt-8 max-w-[44ch] text-[15px] leading-relaxed text-marfim/70">
+          <p className="mt-8 max-w-[44ch] text-[15px] leading-relaxed text-tinta/70">
             E nos guiam, passo a passo, na direção dos nossos sonhos. A Noha nasceu para transformar a moda masculina com elegância e autenticidade.
           </p>
           <a
@@ -45,9 +46,9 @@ export default function Abertura() {
               e.preventDefault();
               lenisRef.current.scrollTo("#historia", { duration: 1.6 });
             }}
-            className="mt-10 inline-flex items-center gap-3 text-[13px] uppercase tracking-[0.18em] text-marfim/80 transition-colors duration-200 hover:text-marfim"
+            className="mt-10 inline-flex items-center gap-3 text-[13px] uppercase tracking-[0.18em] text-tinta/80 transition-colors duration-200 hover:text-tinta"
           >
-            Nossa história <span aria-hidden className="text-ouro">↓</span>
+            Nossa história <span aria-hidden className="text-bronze">↓</span>
           </a>
           </div>
           <div className="grid grid-cols-2 gap-4 md:col-span-6">

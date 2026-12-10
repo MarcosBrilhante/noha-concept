@@ -36,7 +36,7 @@ export default function LinhaDoTempo() {
   );
 
   return (
-    <section ref={root} aria-labelledby="tempo-t" className="relative overflow-hidden motion-reduce:overflow-visible">
+    <section ref={root} aria-labelledby="tempo-t" className="relative overflow-hidden bg-cafe text-marfim motion-reduce:overflow-visible">
       <div className="flex h-svh flex-col justify-center py-[8vh] motion-reduce:h-auto motion-reduce:py-[14vh]">
         <div className="flex items-end justify-between gap-6 px-[5vw]">
           <h2 id="tempo-t" className="font-serif font-light leading-none" style={{ fontSize: "clamp(36px, 4.6vw, 80px)" }}>

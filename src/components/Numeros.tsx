@@ -33,14 +33,14 @@ export default function Numeros() {
   );
 
   return (
-    <section ref={root} aria-label="A Noha em números" className="mx-[5vw] border-y border-marfim/15 py-[10vh]">
+    <section ref={root} aria-label="A Noha em números" className="mx-[5vw] border-y border-tinta/15 py-[10vh]">
       <ul className="grid gap-12 md:grid-cols-3">
         {NUMS.map((x) => (
           <li key={x.rotulo}>
-            <p className="num font-serif font-light leading-none tabular-nums text-ouro" style={{ fontSize: "clamp(80px, 10vw, 180px)" }}>
+            <p className="num font-serif font-light leading-none tabular-nums text-bronze" style={{ fontSize: "clamp(80px, 10vw, 180px)" }}>
               {x.n}
             </p>
-            <p className="mt-4 max-w-[30ch] text-[14px] leading-relaxed text-marfim/70">{x.rotulo}</p>
+            <p className="mt-4 max-w-[30ch] text-[14px] leading-relaxed text-tinta/70">{x.rotulo}</p>
           </li>
         ))}
       </ul>

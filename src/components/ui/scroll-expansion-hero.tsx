@@ -79,7 +79,7 @@ export default function ScrollExpandMedia({
 
   return (
     <div ref={root} className="overflow-x-hidden">
-      <section className="sem-stage relative h-svh overflow-hidden">
+      <section className="sem-stage relative h-svh overflow-hidden bg-fundo">
         {bgImageSrc && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={bgImageSrc} alt="" aria-hidden className="sem-bg absolute inset-0 h-full w-full object-cover" />
@@ -115,15 +115,15 @@ export default function ScrollExpandMedia({
           <div aria-hidden className="sem-overlay absolute inset-0 bg-black/50" />
         </div>
 
-        <div className={`relative z-10 flex h-full flex-col items-center justify-center gap-2 text-center text-marfim ${textBlend ? "mix-blend-difference" : ""}`}>
+        <div className={`relative z-10 flex h-full flex-col items-center justify-center gap-2 text-center ${textBlend ? "text-white mix-blend-difference" : "text-marfim"}`}>
           {title && (
             <h2 className="font-serif font-light leading-none" style={{ fontSize: "clamp(40px, 6vw, 96px)" }}>
               <span className="sem-l block">{first}</span>
               <span className="sem-r block italic">{rest.join(" ")}</span>
             </h2>
           )}
-          {date && <p className="sem-l mt-6 px-6 text-[11px] uppercase tracking-[0.14em] text-marfim/80 sm:text-[13px] sm:tracking-[0.18em]">{date}</p>}
-          {scrollToExpand && <p className="sem-r text-[13px] text-marfim/70 motion-reduce:hidden">{scrollToExpand}</p>}
+          {date && <p className="sem-l mt-6 opacity-80 px-6 text-[11px] uppercase tracking-[0.14em] sm:text-[13px] sm:tracking-[0.18em]">{date}</p>}
+          {scrollToExpand && <p className="sem-r text-[13px] opacity-70 motion-reduce:hidden">{scrollToExpand}</p>}
         </div>
       </section>
 

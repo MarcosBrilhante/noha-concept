@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${fraunces.variable} ${manrope.variable} antialiased`}>
-      <body className="bg-cafe font-sans text-marfim">
+      <body className="bg-fundo font-sans text-tinta">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
