@@ -132,15 +132,15 @@ export default function Palco() {
         <p aria-hidden className="ghost pointer-events-none absolute top-[16vh] select-none font-serif font-light leading-none text-marfim/[0.05]" style={{ fontSize: "34vw" }}>
           NOHA
         </p>
-        <div className="relative z-10 mt-[18vh] flex items-end justify-center sm:mt-[16vh]">
+        <div className="relative z-10 mt-[26vh] flex items-end justify-center sm:mt-[16vh]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/kromo/offwhite.webp" alt="Kromo em camurça prime offwhite" width={1600} height={800} className="s-left w-[40vw] max-w-[800px] translate-x-[18%] drop-shadow-[0_40px_40px_rgba(0,0,0,0.5)] sm:w-[34vw] sm:translate-x-[10%]" />
+          <img src="/img/kromo/offwhite.webp" alt="Kromo em camurça prime offwhite" width={1600} height={800} className="s-left w-[48vw] max-w-[800px] translate-x-[30%] drop-shadow-[0_40px_40px_rgba(0,0,0,0.5)] sm:w-[34vw] sm:translate-x-[10%]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/kromo/marrom.webp" alt="Kromo em camurça prime marrom" width={1600} height={800} className="s-center relative z-10 w-[56vw] max-w-[900px] drop-shadow-[0_40px_40px_rgba(0,0,0,0.5)] sm:w-[42vw]" />
+          <img src="/img/kromo/marrom.webp" alt="Kromo em camurça prime marrom" width={1600} height={800} className="s-center relative z-10 w-[70vw] max-w-[900px] drop-shadow-[0_40px_40px_rgba(0,0,0,0.5)] sm:w-[42vw]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/kromo/cafe.webp" alt="Kromo em couro café" width={1600} height={800} className="s-right w-[40vw] max-w-[800px] -translate-x-[18%] drop-shadow-[0_40px_40px_rgba(0,0,0,0.5)] sm:w-[34vw] sm:-translate-x-[10%]" />
+          <img src="/img/kromo/cafe.webp" alt="Kromo em couro café" width={1600} height={800} className="s-right w-[48vw] max-w-[800px] -translate-x-[30%] drop-shadow-[0_40px_40px_rgba(0,0,0,0.5)] sm:w-[34vw] sm:-translate-x-[10%]" />
         </div>
-        <h1 className="relative z-10 mt-[4vh] text-center font-serif font-light leading-[0.95]" style={{ fontSize: "clamp(44px, 6.4vw, 112px)" }}>
+        <h1 className="relative z-10 mt-[6vh] text-center font-serif sm:mt-[4vh] font-light leading-[0.95]" style={{ fontSize: "clamp(44px, 6.4vw, 112px)" }}>
           <span className="mask"><span className="hl block">Exclusividade</span></span>
           <span className="mask"><span className="hl block italic text-ouro">a cada passo.</span></span>
         </h1>
@@ -171,12 +171,12 @@ export default function Palco() {
 
       {/* Feitio + Ateliê: o mesmo sapato */}
       <div className={`${layer} pointer-events-none`}>
-        <p className="absolute left-[5vw] top-[12vh] text-[11px] uppercase tracking-[0.18em] text-marfim/60 sm:top-[10vh]">
+        <p className="absolute left-[5vw] top-[12vh] motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:px-[5vw] motion-reduce:pt-24 text-[11px] uppercase tracking-[0.18em] text-marfim/60 sm:top-[10vh]">
           <span className="mask"><span className="lab-feitio block">Feitio</span></span>
         </p>
 
         <div
-          className="cam-wrap pointer-events-auto absolute left-1/2 top-[44%] w-[86vw] max-w-[1100px] -translate-x-1/2 -translate-y-1/2 touch-pan-y select-none sm:w-[62vw]"
+          className="cam-wrap pointer-events-auto absolute left-1/2 top-[44%] w-[86vw] max-w-[1100px] -translate-x-1/2 -translate-y-1/2 touch-pan-y select-none sm:w-[62vw] motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:my-12 motion-reduce:translate-x-0 motion-reduce:translate-y-0"
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
@@ -213,7 +213,7 @@ export default function Palco() {
           </div>
         </div>
 
-        <ol className="absolute left-[5vw] top-[17vh] motion-reduce:relative motion-reduce:top-auto motion-reduce:mt-[70svh] motion-reduce:space-y-6 sm:right-auto">
+        <ol className="absolute left-[5vw] top-[17vh] motion-reduce:relative motion-reduce:top-auto motion-reduce:left-auto motion-reduce:mx-[5vw] motion-reduce:space-y-6 sm:right-auto">
           {PONTOS.map((p, i) => (
             <li key={p.id} className="absolute left-0 top-0 w-[min(34ch,88vw)] motion-reduce:relative">
               <span className="mask">

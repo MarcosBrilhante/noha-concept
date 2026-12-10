@@ -15,7 +15,7 @@ export default function Campanha() {
     { scope: root },
   );
   return (
-    <section ref={root} aria-label="Campanha Venice" className="relative h-[85svh] overflow-hidden">
+    <section ref={root} aria-label="Campanha Venice" className="relative h-[85svh] overflow-hidden md:h-[50vw] md:max-h-[85svh]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/img/campanha/venice.webp" alt="Sandálias Venice nos pés, sobre areia" loading="lazy" className="foto absolute inset-0 h-[116%] w-full -translate-y-[8%] object-cover" />
       <div aria-hidden className="absolute inset-0 bg-cafe mix-blend-color opacity-35" />

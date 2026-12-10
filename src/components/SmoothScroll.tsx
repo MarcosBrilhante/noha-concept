@@ -8,12 +8,15 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 // The app's single Lenis instance, driven by GSAP's ticker so ScrollTrigger stays in sync.
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    // Página narrativa: recarregar no meio de um pin deixaria o palco num estado intermediário.
+    history.scrollRestoration = "manual";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // syncTouch: Lenis also owns touch scroll. Without it, mobile scroll is native (compositor thread) while
     // ScrollTrigger pins/scrubs on the main thread a frame behind, so pinned sections visibly jump on phones.
     // Touch-only option: wheel/desktop behaviour is unchanged.
     const lenis = new Lenis({ autoRaf: false, smoothWheel: !reduce, syncTouch: !reduce });
 
+    lenis.scrollTo(0, { immediate: true, force: true });
     lenis.on("scroll", ScrollTrigger.update);
     // Só em dev: permite que testes de navegador rolem por lenis.scrollTo.
     if (process.env.NODE_ENV !== "production") (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
