@@ -9,7 +9,7 @@ export default function Campanha() {
   useGSAP(
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(".foto", { yPercent: -8 }, { yPercent: 8, ease: "power3.inOut", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: 1 } });
+        gsap.fromTo(".foto", { yPercent: -12 }, { yPercent: 0, ease: "power3.inOut", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: 1 } });
       });
     },
     { scope: root },
@@ -17,7 +17,7 @@ export default function Campanha() {
   return (
     <section ref={root} aria-label="Campanha Venice" className="relative h-[85svh] overflow-hidden md:h-[50vw] md:max-h-[85svh]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/img/campanha/venice.webp" alt="Sandálias Venice nos pés, sobre areia" loading="lazy" className="foto absolute inset-0 h-[116%] w-full -translate-y-[8%] object-cover" />
+      <img src="/img/campanha/venice.webp" alt="Sandálias Venice nos pés, sobre areia" loading="lazy" className="foto absolute inset-0 h-[116%] w-full object-cover" />
       <div aria-hidden className="absolute inset-0 bg-cafe mix-blend-color opacity-35" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-cafe via-cafe/10 to-transparent" />
       <div className="absolute bottom-[8vh] left-[5vw] right-[5vw] flex flex-wrap items-end justify-between gap-6">

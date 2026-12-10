@@ -12,6 +12,18 @@ export default function AtelieRail({ active, onChange }: { active: number; onCha
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
   const prev = useRef(active);
 
+  // Os botões mudam de tamanho no breakpoint sm: remede sem animar.
+  useLayoutEffect(() => {
+    const r = rail.current;
+    if (!r) return;
+    const ro = new ResizeObserver(() => {
+      const b = btns.current[prev.current];
+      if (b && ind.current) gsap.set(ind.current, { "--l": `${b.offsetLeft}px`, "--r": `${r.offsetWidth - b.offsetLeft - b.offsetWidth}px` });
+    });
+    ro.observe(r);
+    return () => ro.disconnect();
+  }, []);
+
   useLayoutEffect(() => {
     const r = rail.current, el = ind.current, b = btns.current[active];
     if (!r || !el || !b) return;
@@ -26,6 +38,12 @@ export default function AtelieRail({ active, onChange }: { active: number; onCha
   }, [active]);
 
   const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      const i = e.key === "Home" ? 0 : KROMO.length - 1;
+      onChange(i);
+      return void btns.current[i]?.focus();
+    }
     const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!d) return;
     e.preventDefault();

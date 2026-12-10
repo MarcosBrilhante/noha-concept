@@ -5,6 +5,9 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
+// Instância única, exposta para quem precisa pausar o scroll (arrasto do Ateliê).
+export const lenisRef: { current: Lenis | null } = { current: null };
+
 // The app's single Lenis instance, driven by GSAP's ticker so ScrollTrigger stays in sync.
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -16,6 +19,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     // Touch-only option: wheel/desktop behaviour is unchanged.
     const lenis = new Lenis({ autoRaf: false, smoothWheel: !reduce, syncTouch: !reduce });
 
+    lenisRef.current = lenis;
     lenis.scrollTo(0, { immediate: true, force: true });
     lenis.on("scroll", ScrollTrigger.update);
     // Só em dev: permite que testes de navegador rolem por lenis.scrollTo.
@@ -27,6 +31,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 

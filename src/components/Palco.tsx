@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { KROMO, KROMO_PRECO } from "@/data/kromo";
 import { snapIndex } from "@/lib/snap";
 import AtelieRail from "./AtelieRail";
+import { lenisRef } from "./SmoothScroll";
 
 // Pontos do Feitio, em % da caixa do sapato café (recorte 1600x800, sapato centralizado e apoiado na base).
 const PONTOS = [
@@ -19,6 +20,9 @@ export default function Palco() {
   const root = useRef<HTMLElement>(null);
   const shoes = useRef<(HTMLImageElement | null)[]>([]);
   const [active, setActive] = useState(CAFE);
+  const camDrag = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const ui = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; start: number; on: boolean } | null>(null);
 
   useGSAP(
@@ -73,6 +77,19 @@ export default function Palco() {
           .to(".lab-feitio", { yPercent: -140, ease: "power3.in", duration: 0.4 }, t)
           .to(".au", { yPercent: 0, ease: "expo.out", duration: 0.7, stagger: 0.06 }, t + 0.5)
           .to({}, { duration: 1.6 }); // pausa para interagir antes de soltar o pin
+
+        // Arrasto e controles do Ateliê só existem na fase do Ateliê (fora dela não trocam cor nem recebem foco).
+        const sync = () => {
+          const on = tl.time() >= t;
+          wrap.current!.style.pointerEvents = on ? "" : "none";
+          ui.current!.inert = !on;
+        };
+        tl.eventCallback("onUpdate", sync);
+        sync();
+        return () => {
+          wrap.current!.style.pointerEvents = "";
+          ui.current!.inert = false;
+        };
       });
     },
     { scope: root },
@@ -85,32 +102,30 @@ export default function Palco() {
     });
   }, [active]);
 
-  // Recalcula o pin quando as imagens chegam (a altura não muda, mas garante as medidas).
-  useEffect(() => {
-    const onLoad = () => ScrollTrigger.refresh();
-    addEventListener("load", onLoad);
-    return () => removeEventListener("load", onLoad);
-  }, []);
-
   const onDown = (e: React.PointerEvent) => {
     drag.current = { x: e.clientX, y: e.clientY, start: active, on: false };
   };
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d) return;
+    if (e.buttons === 0) return onUp(); // soltou fora da área sem ter virado arrasto
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     // Só vira arrasto depois de 8px e se for mais horizontal que vertical; senão o scroll da página segue.
     if (!d.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
       d.on = true;
+      lenisRef.current?.stop(); // senão o syncTouch do Lenis rola o pin junto com o arrasto
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     }
     if (!d.on) return;
     const step = Math.min(140, innerWidth / 8);
     setActive(snapIndex(dx, d.start, step, KROMO.length));
-    gsap.set(".cam-drag", { x: dx * 0.15 });
+    gsap.set(camDrag.current, { x: dx * 0.15 });
   };
   const onUp = () => {
-    if (drag.current?.on) gsap.to(".cam-drag", { x: 0, duration: 0.6, ease: "expo.out" });
+    if (drag.current?.on) {
+      gsap.to(camDrag.current, { x: 0, duration: 0.6, ease: "expo.out" });
+      lenisRef.current?.start();
+    }
     drag.current = null;
   };
 
@@ -176,13 +191,14 @@ export default function Palco() {
         </p>
 
         <div
-          className="cam-wrap pointer-events-auto absolute left-1/2 top-[44%] w-[86vw] max-w-[1100px] -translate-x-1/2 -translate-y-1/2 touch-pan-y select-none sm:w-[62vw] motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:my-12 motion-reduce:translate-x-0 motion-reduce:translate-y-0"
+          ref={wrap}
+          className="cam-wrap pointer-events-auto absolute left-1/2 top-[44%] w-[min(86vw,150svh)] max-w-[1100px] -translate-x-1/2 -translate-y-1/2 touch-pan-y select-none sm:w-[min(62vw,100svh)] [@media(max-height:500px)]:top-[30%] [@media(max-height:500px)]:w-[min(62vw,75svh)] motion-reduce:relative motion-reduce:left-auto motion-reduce:top-auto motion-reduce:mx-auto motion-reduce:my-12 motion-reduce:translate-x-0 motion-reduce:translate-y-0"
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
         >
-          <div className="cam-drag">
+          <div ref={camDrag}>
             <div className="cam relative aspect-[2/1]">
               {KROMO.map((k, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -227,7 +243,7 @@ export default function Palco() {
         </ol>
 
         {/* Ateliê de cor */}
-        <div className="pointer-events-auto absolute inset-x-[5vw] bottom-[6vh] flex flex-col items-center gap-5 motion-reduce:relative motion-reduce:inset-auto motion-reduce:py-16">
+        <div ref={ui} className="pointer-events-auto absolute inset-x-[5vw] bottom-[6vh] flex flex-col items-center gap-5 [@media(max-height:500px)]:gap-2 motion-reduce:relative motion-reduce:inset-auto motion-reduce:py-16">
           <div className="mask text-center">
             <p className="au font-serif font-light leading-none" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
               Kromo <span className="italic text-ouro">{v.nome}</span>
@@ -235,6 +251,7 @@ export default function Palco() {
           </div>
           <p className="mask text-[13px] text-marfim/65">
             <span className="au block" aria-live="polite">
+              <span className="sr-only">Kromo {v.nome}: </span>
               {v.material === "couro" ? "Couro prime" : "Camurça prime"} · {KROMO_PRECO}
             </span>
           </p>
@@ -243,18 +260,20 @@ export default function Palco() {
               <AtelieRail active={active} onChange={setActive} />
             </div>
           </div>
-          <p className="mask -mt-2 text-[11px] uppercase tracking-[0.18em] text-marfim/45">
+          <p className="mask -mt-2 text-[11px] [@media(max-height:500px)]:hidden! uppercase tracking-[0.18em] text-marfim/45">
             <span className="au block">Arraste o sapato ou escolha a cor</span>
           </p>
           <div className="mask">
+            <div className="au">
             <a
               href={v.url}
               target="_blank"
               rel="noopener"
-              className="au inline-flex items-center gap-2 rounded-full bg-marfim px-6 py-3 text-[14px] font-medium text-cafe transition-transform duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+              className="inline-flex items-center gap-2 rounded-full bg-marfim px-6 py-3 text-[14px] font-medium text-cafe transition-[scale] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
               Ver na loja <span aria-hidden>↗</span>
             </a>
+            </div>
           </div>
         </div>
       </div>

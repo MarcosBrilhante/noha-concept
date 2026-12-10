@@ -47,7 +47,7 @@ export default function Colecao() {
               </span>
               <span className="md:col-span-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.img} alt={`${p.nome}, ${p.material}`} width={1600} height={800} loading="lazy" className="peca w-full drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out group-hover:-translate-y-1" />
+                <img src={p.img} alt={`${p.nome}, ${p.material}`} width={1600} height={800} loading="lazy" className="peca w-full drop-shadow-[0_30px_30px_rgba(0,0,0,0.45)] transition-[translate] duration-300 ease-out group-hover:-translate-y-1" />
               </span>
               <span className="md:col-span-3">
                 <span className="block font-serif text-[clamp(28px,3vw,48px)] font-light leading-tight">{p.nome}</span>
