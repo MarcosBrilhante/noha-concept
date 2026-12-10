@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Provisório: tokens finais saem do prototype (Task 4). */
+:root {
+  --paper: #f1ebe1;
+  --ink: #1d1814;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
