@@ -12,7 +12,7 @@ export function useEntrance() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         tl.from(".l", { yPercent: 140, duration: 1.2, stagger: 0.09 })
-          .from(".shoe", { xPercent: 18, opacity: 0, duration: 1.6 }, 0.35)
+          .from(".shoe", { xPercent: 18, opacity: 0, duration: 1.6, stagger: 0.14 }, 0.35)
           .from(".meta", { yPercent: 140, duration: 0.9, stagger: 0.05 }, 0.9);
       });
     },
