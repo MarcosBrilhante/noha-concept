@@ -1,0 +1,106 @@
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+
+// Adaptado de 21st.dev "scroll-expansion-hero": mesma API, mas no padrão do projeto.
+// Em vez de prender o wheel/touch e chamar window.scrollTo (quebra o Lenis), a seção é fixada
+// por ScrollTrigger e a rolagem conduz a expansão. A mídia já fica no tamanho final e é recortada
+// (clip-path) de uma janela 300x400 até a tela: anima sem layout e sem ampliar a imagem.
+
+interface ScrollExpandMediaProps {
+  mediaType?: "video" | "image";
+  mediaSrc: string;
+  posterSrc?: string;
+  bgImageSrc?: string;
+  title?: string;
+  date?: string;
+  scrollToExpand?: string;
+  textBlend?: boolean;
+  children?: ReactNode;
+}
+
+const YT = "autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&disablekb=1&modestbranding=1";
+const youtubeSrc = (s: string) =>
+  s.includes("embed") ? `${s}${s.includes("?") ? "&" : "?"}${YT}` : `${s.replace("watch?v=", "embed/")}?${YT}&playlist=${s.split("v=")[1]}`;
+
+export default function ScrollExpandMedia({
+  mediaType = "video",
+  mediaSrc,
+  posterSrc,
+  bgImageSrc,
+  title,
+  date,
+  scrollToExpand,
+  textBlend,
+  children,
+}: ScrollExpandMediaProps) {
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        const media = root.current!.querySelector<HTMLElement>(".sem-media")!;
+        const janela = () => {
+          const x = Math.max(0, (media.offsetWidth - 300) / 2), y = Math.max(0, (media.offsetHeight - 400) / 2);
+          return `inset(${y}px ${x}px ${y}px ${x}px round 16px)`;
+        };
+        gsap
+          .timeline({
+            defaults: { ease: "power3.inOut" },
+            scrollTrigger: { trigger: ".sem-stage", pin: true, start: "top top", end: "+=150%", scrub: 1, invalidateOnRefresh: true },
+          })
+          .fromTo(media, { clipPath: janela }, { clipPath: "inset(0px 0px 0px 0px round 16px)" }, 0)
+          .fromTo(".sem-overlay", { opacity: 0.7 }, { opacity: 0.35 }, 0)
+          .to(".sem-bg", { opacity: 0 }, 0)
+          .to(".sem-l", { x: () => -innerWidth }, 0)
+          .to(".sem-r", { x: () => innerWidth }, 0);
+      });
+    },
+    { scope: root, dependencies: [mediaType, mediaSrc] },
+  );
+
+  const [first = "", ...rest] = (title ?? "").split(" ");
+
+  return (
+    <div ref={root} className="overflow-x-hidden">
+      <section className="sem-stage relative h-svh overflow-hidden">
+        {bgImageSrc && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={bgImageSrc} alt="" aria-hidden className="sem-bg absolute inset-0 h-full w-full object-cover" />
+        )}
+        {bgImageSrc && <div aria-hidden className="sem-bg absolute inset-0 bg-black/10" />}
+
+        <div className="sem-media absolute left-1/2 top-1/2 h-[min(800px,85svh)] w-[min(1550px,95vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.3)]">
+          {mediaType === "image" ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={mediaSrc} alt={title || "Mídia"} className="h-full w-full object-cover" />
+          ) : mediaSrc.includes("youtube.com") ? (
+            <iframe
+              src={youtubeSrc(mediaSrc)}
+              title={title || "Vídeo"}
+              className="pointer-events-none h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            />
+          ) : (
+            <video src={mediaSrc} poster={posterSrc} autoPlay muted loop playsInline preload="auto" disablePictureInPicture disableRemotePlayback className="pointer-events-none h-full w-full object-cover" />
+          )}
+          <div aria-hidden className="sem-overlay absolute inset-0 bg-black/50" />
+        </div>
+
+        <div className={`relative z-10 flex h-full flex-col items-center justify-center gap-2 text-center text-marfim ${textBlend ? "mix-blend-difference" : ""}`}>
+          {title && (
+            <h2 className="font-serif font-light leading-none" style={{ fontSize: "clamp(40px, 6vw, 96px)" }}>
+              <span className="sem-l block">{first}</span>
+              <span className="sem-r block italic">{rest.join(" ")}</span>
+            </h2>
+          )}
+          {date && <p className="sem-l mt-6 text-[13px] uppercase tracking-[0.18em] text-marfim/80">{date}</p>}
+          {scrollToExpand && <p className="sem-r text-[13px] text-marfim/70">{scrollToExpand}</p>}
+        </div>
+      </section>
+
+      {children && <section className="px-8 py-10 md:px-16 lg:py-20">{children}</section>}
+    </div>
+  );
+}
