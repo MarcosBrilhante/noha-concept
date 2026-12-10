@@ -26,3 +26,19 @@ describe("dados", () => {
     expect(BENEFICIOS).toHaveLength(3);
   });
 });
+
+import { VITRINE, LOJAS, img } from "./vitrine";
+
+describe("vitrine e lojas", () => {
+  it("Vitrine: ids únicos, imagem existente, link da loja, preço formatado", () => {
+    expect(new Set(VITRINE.map((p) => p.id)).size).toBe(VITRINE.length);
+    for (const p of VITRINE) {
+      expect(existe(img(p)), p.id).toBe(true);
+      expect(p.url.startsWith("https://www.noha.store/"), p.id).toBe(true);
+      expect(p.preco).toMatch(/^R\$ \d{3},\d{2}$/);
+    }
+  });
+  it("Lojas: as 20 da página Onde encontrar", () => {
+    expect(LOJAS).toHaveLength(20);
+  });
+});

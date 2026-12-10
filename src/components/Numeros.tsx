@@ -33,7 +33,7 @@ export default function Numeros() {
   );
 
   return (
-    <section ref={root} aria-label="A Noha em números" className="mx-[5vw] border-y border-marfim/15 py-[12vh]">
+    <section ref={root} aria-label="A Noha em números" className="mx-[5vw] border-y border-marfim/15 py-[10vh]">
       <ul className="grid gap-12 md:grid-cols-3">
         {NUMS.map((x) => (
           <li key={x.rotulo}>

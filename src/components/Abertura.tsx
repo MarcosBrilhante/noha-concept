@@ -2,6 +2,13 @@
 
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import { lenisRef } from "./SmoothScroll";
+import { VITRINE, img } from "@/data/vitrine";
+
+// Oito peças da vitrine em volta da janela: a campanha abre e empurra o catálogo para fora.
+const GALERIA = ["hype-preto", "kromo-marrom", "enrico-marrom", "malta-offwhite", "stivale-branco", "gran-ravello-cafe", "pacco-caramel", "paolo-marrom"].map((id) => {
+  const p = VITRINE.find((v) => v.id === id)!;
+  return { src: img(p) };
+});
 
 // Abertura: a foto de campanha abre de uma janela até a tela enquanto o slogan se separa; depois vem o manifesto.
 export default function Abertura() {
@@ -21,8 +28,10 @@ export default function Abertura() {
         title="Exclusividade a cada passo."
         date="Calçados masculinos · Recife, desde 2015"
         scrollToExpand="Role para entrar"
+        gallery={GALERIA}
       >
-        <div className="mx-auto w-full max-w-[1200px] pt-[10vh]">
+        <div className="mx-auto grid w-full max-w-[1300px] gap-12 pt-[8vh] md:grid-cols-12 md:items-center">
+          <div className="md:col-span-6">
           <h1 className="font-serif font-light leading-[1.02]" style={{ fontSize: "clamp(44px, 5.6vw, 100px)" }}>
             Nossos pés sabem aonde queremos <span className="italic text-ouro">chegar.</span>
           </h1>
@@ -40,6 +49,13 @@ export default function Abertura() {
           >
             Nossa história <span aria-hidden className="text-ouro">↓</span>
           </a>
+          </div>
+          <div className="grid grid-cols-2 gap-4 md:col-span-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/uso/kromo-marrom.webp" alt="Kromo em camurça marrom, nos pés" width={1200} height={1200} loading="lazy" className="w-full rounded-sm" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/uso/zenith.webp" alt="Zenith em camurça bege, sendo calçado" width={1200} height={1200} loading="lazy" className="mt-16 w-full rounded-sm" />
+          </div>
         </div>
       </ScrollExpandMedia>
     </div>

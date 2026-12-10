@@ -5,10 +5,10 @@ const SPAN = ["md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"
 
 export default function Colecao() {
   return (
-    <section aria-labelledby="colecao-t" className="px-[5vw] py-[16vh]">
+    <section aria-labelledby="colecao-t" className="px-[5vw] py-[12vh]">
       <header className="mb-[10vh] flex flex-wrap items-end justify-between gap-6 border-b border-marfim/15 pb-6">
         <h2 id="colecao-t" className="font-serif font-light leading-none" style={{ fontSize: "clamp(40px, 6vw, 104px)" }}>
-          A coleção
+          Novidades
         </h2>
         <p className="font-serif text-[clamp(18px,1.6vw,24px)] font-light italic text-marfim/70">Novas versões. Mesmo DNA.</p>
       </header>

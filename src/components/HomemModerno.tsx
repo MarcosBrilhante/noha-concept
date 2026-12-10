@@ -16,7 +16,7 @@ export default function HomemModerno() {
   );
 
   return (
-    <section ref={root} aria-labelledby="hm-t" className="grid gap-12 px-[5vw] py-[18vh] md:grid-cols-12 md:items-center">
+    <section ref={root} aria-labelledby="hm-t" className="grid gap-12 px-[5vw] py-[12vh] md:grid-cols-12 md:items-center">
       <div className="hm-foto overflow-hidden rounded-sm md:col-span-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/uso/walker.webp" alt="Loafer Walker em couro café, nos pés" width={1200} height={1200} loading="lazy" className="w-full" />

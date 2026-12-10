@@ -2,7 +2,7 @@ import { BENEFICIOS } from "@/data/beneficios";
 
 export default function Fechamento() {
   return (
-    <footer className="relative overflow-hidden px-[5vw] pb-10 pt-[18vh]">
+    <footer className="relative overflow-hidden px-[5vw] pb-10 pt-[12vh]">
       <p className="font-serif font-light leading-[0.95]" style={{ fontSize: "clamp(44px, 6.4vw, 112px)" }}>
         Exclusividade
         <br />

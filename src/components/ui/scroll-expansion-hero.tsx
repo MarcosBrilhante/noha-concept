@@ -18,7 +18,15 @@ interface ScrollExpandMediaProps {
   scrollToExpand?: string;
   textBlend?: boolean;
   children?: ReactNode;
+  /** Até 8 imagens em volta da janela; a mídia que abre empurra cada uma para fora da tela (só em md+). */
+  gallery?: { src: string; alt?: string }[];
 }
+
+// Posições (% da tela) em volta da janela central 300x400, e para onde cada uma é empurrada.
+const SLOTS = [
+  { l: 5, t: 12 }, { l: 21, t: 34 }, { l: 6, t: 60 }, { l: 23, t: 74 },
+  { l: 66, t: 9 }, { l: 82, t: 30 }, { l: 67, t: 58 }, { l: 83, t: 74 },
+];
 
 const YT = "autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&disablekb=1&modestbranding=1";
 const youtubeSrc = (s: string) =>
@@ -34,6 +42,7 @@ export default function ScrollExpandMedia({
   scrollToExpand,
   textBlend,
   children,
+  gallery = [],
 }: ScrollExpandMediaProps) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -54,7 +63,13 @@ export default function ScrollExpandMedia({
           .fromTo(".sem-overlay", { opacity: 0.7 }, { opacity: 0.35 }, 0)
           .to(".sem-bg", { opacity: 0 }, 0)
           .to(".sem-l", { x: () => -innerWidth }, 0)
-          .to(".sem-r", { x: () => innerWidth }, 0);
+          .to(".sem-r", { x: () => innerWidth }, 0)
+          .to(".sem-g", {
+            x: (i) => (SLOTS[i].l + 6 - 50) * innerWidth * 0.02,
+            y: (i) => (SLOTS[i].t + 9 - 50) * innerHeight * 0.02,
+            autoAlpha: 0,
+            duration: 0.7,
+          }, 0);
       });
     },
     { scope: root, dependencies: [mediaType, mediaSrc] },
@@ -70,6 +85,18 @@ export default function ScrollExpandMedia({
           <img src={bgImageSrc} alt="" aria-hidden className="sem-bg absolute inset-0 h-full w-full object-cover" />
         )}
         {bgImageSrc && <div aria-hidden className="sem-bg absolute inset-0 bg-black/10" />}
+
+        {gallery.slice(0, 8).map((g, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={g.src}
+            src={g.src}
+            alt={g.alt ?? ""}
+            aria-hidden={!g.alt}
+            className="sem-g absolute hidden aspect-square w-[12vw] max-w-[220px] rounded-xl object-cover shadow-[0_20px_40px_rgba(0,0,0,0.35)] md:block motion-reduce:!hidden"
+            style={{ left: `${SLOTS[i].l}%`, top: `${SLOTS[i].t}%` }}
+          />
+        ))}
 
         <div className="sem-media absolute left-1/2 top-1/2 h-[min(800px,85svh)] w-[min(1550px,95vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.3)]">
           {mediaType === "image" ? (
