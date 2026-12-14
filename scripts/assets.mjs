@@ -7,7 +7,6 @@ const B = "Banners/12/";
 // os banners têm texto impresso, então cada recorte fica só na parte limpa da foto.
 export const PHOTOS = {
   "campanha/kromo": { src: `${B}123_banner639310567565030373`, crop: [460, 0, 900, 1080] },
-  "campanha/kromo-par": { src: `${B}123_banner639310567565030373`, crop: [580, 240, 720, 720] },
   "campanha/zenith": { src: `${B}124_banner639250930837461978`, crop: [500, 575, 1120, 400] },
   "campanha/n10": { src: `${B}121_banner639316811884374976`, crop: [0, 0, 1240, 1080] },
   "campanha/venice": { src: `${B}122_banner639303528504617047`, crop: [0, 0, 1920, 760] },

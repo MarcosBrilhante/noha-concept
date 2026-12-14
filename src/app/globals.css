@@ -9,6 +9,12 @@
   --color-fundo: #f4efe7;
   --color-tinta: #1b120e;
   --color-bronze: #8a5a2b;
+  /* Os cinco tamanhos da página. Nada fora desta lista. */
+  --text-nota: 13px;
+  --text-corpo: 16px;
+  --text-sub: clamp(21px, 2vw, 32px);
+  --text-titulo: clamp(40px, 5.6vw, 100px);
+  --text-numero: clamp(72px, 9vw, 160px);
   --font-serif: var(--font-serif-face), Georgia, serif;
   --font-sans: var(--font-sans-face), system-ui, sans-serif;
 }
@@ -18,12 +24,23 @@
   font-variation-settings: "SOFT" 100, "opsz" 144;
 }
 
-/* Máscara de reveal com folga para acentos (Ê, Ã, Ç). */
-.mask {
-  display: block;
-  overflow: hidden;
-  padding-top: 0.2em;
-  margin-top: -0.2em;
+/* Anel de foco único: bronze no claro, ouro nas faixas escuras. Nunca remover. */
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 4px;
+}
+.bg-cafe :focus-visible {
+  outline-color: var(--color-ouro);
+}
+
+/* Aspas penduradas: ficam fora do texto, as linhas dividem a mesma borda. */
+.citacao::before {
+  content: "“";
+  position: absolute;
+  translate: -100% 0;
+}
+.citacao::after {
+  content: "”";
 }
 
 ::selection {

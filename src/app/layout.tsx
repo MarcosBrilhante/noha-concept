@@ -7,9 +7,15 @@ import "./globals.css";
 const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz", "SOFT"], variable: "--font-serif-face" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-sans-face" });
 
+const title = "Noha concept: calçados masculinos de Recife, desde 2015";
+const description = "A história, as novidades e as 20 lojas da Noha em uma landing page conceito. Projeto de portfólio, sem vínculo com a marca.";
+
+// A imagem de prévia vem de opengraph-image.jpg; na Vercel o Next monta a URL absoluta com o domínio do projeto.
 export const metadata: Metadata = {
-  title: "NOHA — concept",
-  description: "Exclusividade a cada passo. Conceito não oficial.",
+  title,
+  description,
+  openGraph: { title, description, type: "website", locale: "pt_BR", siteName: "Noha concept" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

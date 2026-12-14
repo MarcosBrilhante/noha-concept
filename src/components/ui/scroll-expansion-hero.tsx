@@ -16,7 +16,6 @@ interface ScrollExpandMediaProps {
   title?: string;
   date?: string;
   scrollToExpand?: string;
-  textBlend?: boolean;
   children?: ReactNode;
   /** Até 8 imagens em volta da janela; a mídia que abre empurra cada uma para fora da tela (só em md+). */
   gallery?: { src: string; alt?: string }[];
@@ -40,7 +39,6 @@ export default function ScrollExpandMedia({
   title,
   date,
   scrollToExpand,
-  textBlend,
   children,
   gallery = [],
 }: ScrollExpandMediaProps) {
@@ -60,14 +58,13 @@ export default function ScrollExpandMedia({
             scrollTrigger: { trigger: ".sem-stage", pin: true, start: "top top", end: "+=150%", scrub: 1, invalidateOnRefresh: true },
           })
           .fromTo(media, { clipPath: janela }, { clipPath: "inset(0px 0px 0px 0px round 16px)" }, 0)
-          .fromTo(".sem-overlay", { opacity: 0.7 }, { opacity: 0.35 }, 0)
+          .fromTo(".sem-overlay", { opacity: 1 }, { opacity: 0.25 }, 0)
           .to(".sem-bg", { opacity: 0 }, 0)
           .to(".sem-l", { x: () => -innerWidth }, 0)
           .to(".sem-r", { x: () => innerWidth }, 0)
           .to(".sem-g", {
             x: (i) => (SLOTS[i].l + 6 - 50) * innerWidth * 0.02,
             y: (i) => (SLOTS[i].t + 9 - 50) * innerHeight * 0.02,
-            autoAlpha: 0,
             duration: 0.7,
           }, 0);
       });
@@ -76,6 +73,20 @@ export default function ScrollExpandMedia({
   );
 
   const [first = "", ...rest] = (title ?? "").split(" ");
+  // Duas camadas na mesma posição: a escura no palco e a clara dentro da janela, recortada junto com a foto.
+  const texto = (
+    <>
+      {title && (
+        <h2 className="font-serif text-titulo font-light leading-none">
+          <span className="sem-l block">{first}</span>
+          <span className="sem-r block italic">{rest.join(" ")}</span>
+        </h2>
+      )}
+      {date && <p className="sem-l mt-6 px-6 text-nota font-medium">{date}</p>}
+      {scrollToExpand && <p className="sem-r text-nota font-medium motion-reduce:hidden">{scrollToExpand}</p>}
+    </>
+  );
+  const camada = "absolute left-1/2 top-1/2 flex w-[95vw] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 text-center";
 
   return (
     <div ref={root} className="overflow-x-hidden">
@@ -86,6 +97,8 @@ export default function ScrollExpandMedia({
         )}
         {bgImageSrc && <div aria-hidden className="sem-bg absolute inset-0 bg-black/10" />}
 
+        <div className={`${camada} text-tinta`}>{texto}</div>
+
         {gallery.slice(0, 8).map((g, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -93,15 +106,15 @@ export default function ScrollExpandMedia({
             src={g.src}
             alt={g.alt ?? ""}
             aria-hidden={!g.alt}
-            className="sem-g absolute hidden aspect-square w-[12vw] max-w-[220px] rounded-xl object-cover shadow-[0_20px_40px_rgba(0,0,0,0.35)] md:block motion-reduce:!hidden"
+            className="sem-g absolute hidden aspect-square w-[12vw] max-w-[220px] rounded-xl object-cover shadow-[0_18px_36px_-8px_rgb(94_58_26/0.28)] md:block motion-reduce:!hidden"
             style={{ left: `${SLOTS[i].l}%`, top: `${SLOTS[i].t}%` }}
           />
         ))}
 
-        <div className="sem-media absolute left-1/2 top-1/2 h-[min(800px,85svh)] w-[min(1550px,95vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.3)]">
+        <div className="sem-media absolute left-1/2 top-1/2 h-[min(760px,85svh)] w-[min(1550px,95vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-cafe">
           {mediaType === "image" ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={mediaSrc} alt={title || "Mídia"} className="h-full w-full object-cover" />
+            <img src={mediaSrc} fetchPriority="high" alt={title || "Mídia"} className="h-full w-full object-cover will-change-transform" />
           ) : mediaSrc.includes("youtube.com") ? (
             <iframe
               src={youtubeSrc(mediaSrc)}
@@ -112,22 +125,12 @@ export default function ScrollExpandMedia({
           ) : (
             <video src={mediaSrc} poster={posterSrc} autoPlay muted loop playsInline preload="auto" disablePictureInPicture disableRemotePlayback className="pointer-events-none h-full w-full object-cover" />
           )}
-          <div aria-hidden className="sem-overlay absolute inset-0 bg-black/50" />
-        </div>
-
-        <div className={`relative z-10 flex h-full flex-col items-center justify-center gap-2 text-center ${textBlend ? "text-white mix-blend-difference" : "text-marfim"}`}>
-          {title && (
-            <h2 className="font-serif font-light leading-none" style={{ fontSize: "clamp(40px, 6vw, 96px)" }}>
-              <span className="sem-l block">{first}</span>
-              <span className="sem-r block italic">{rest.join(" ")}</span>
-            </h2>
-          )}
-          {date && <p className="sem-l mt-6 opacity-80 px-6 text-[11px] uppercase tracking-[0.14em] sm:text-[13px] sm:tracking-[0.18em]">{date}</p>}
-          {scrollToExpand && <p className="sem-r text-[13px] opacity-70 motion-reduce:hidden">{scrollToExpand}</p>}
+          <div aria-hidden className="sem-overlay absolute inset-0 bg-cafe/65" />
+          <div aria-hidden className={`${camada} text-marfim`}>{texto}</div>
         </div>
       </section>
 
-      {children && <section className="px-8 py-10 md:px-16 lg:py-20">{children}</section>}
+      {children && <section className="px-[5vw] py-[12svh]">{children}</section>}
     </div>
   );
 }

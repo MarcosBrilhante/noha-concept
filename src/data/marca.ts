@@ -18,7 +18,7 @@ export type Peca = { nome: string; linha: string; preco: string; img: string; w:
 
 const L = "https://www.noha.store/";
 export const COLECAO: Peca[] = [
-  { nome: "Kromo", linha: "Couro prime café e camurça prime", preco: "R$ 699,90", img: "/img/campanha/kromo-par.webp", w: 720, h: 720, alt: "Par de Kromo, couro café e camurça bege, na luz da janela", url: `${L}tenis-masculino-kromo-em-couro-prime-cafe-003721-p4983` },
+  { nome: "Kromo", linha: "Couro prime café e camurça prime", preco: "R$ 699,90", img: "/img/campanha/kromo.webp", w: 900, h: 1080, alt: "Par de Kromo, couro café e camurça bege, na luz da janela", url: `${L}tenis-masculino-kromo-em-couro-prime-cafe-003721-p4983` },
   { nome: "N10", linha: "Novas cores: oliva e preto", preco: "R$ 859,90", img: "/img/campanha/n10.webp", w: 1240, h: 1080, alt: "Tênis N10 oliva e preto", url: `${L}tenis-masculino-n10-oliva-003736-p5086` },
   { nome: "Zenith", linha: "Camurça premium, solado Vibram", preco: "R$ 959,90", img: "/img/campanha/zenith.webp", w: 1120, h: 400, alt: "Solado Vibram do Zenith preto sobre pedras", url: `${L}tenis-masculino-zenith-em-camurca-premium-preto-003715-p4952` },
   { nome: "Venice", linha: "Sandália", preco: "R$ 299,90", img: "/img/campanha/venice.webp", w: 1920, h: 760, alt: "Sandálias Venice nos pés, sobre a areia", url: `${L}sandalia-masculina-venice-offwhite-003730-p5071` },
