@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NOHA concept
 
-## Getting Started
+Landing page conceito para a [Noha](https://www.noha.store/), marca de calçados masculinos de Recife. Projeto de portfólio: uma releitura em que a página conta a história da marca, e não só mostra produto.
 
-First, run the development server:
+> Concept, not affiliated with Noha. O nome, as fotos e os textos da marca pertencem à Noha e aparecem aqui só para fins de demonstração.
+
+![Abertura: produtos em volta de uma janela com a foto de campanha](docs/img/abertura.webp)
+
+## A página
+
+1. **Abertura:** a foto de campanha abre de uma janela até a tela e empurra os produtos para fora, conduzida pela rolagem.
+2. **A Noha:** a origem da marca, com a frase acendendo palavra por palavra.
+3. **Nossa história:** linha do tempo horizontal, de 2015 a 2025.
+4. **O homem moderno:** o manifesto.
+5. **Novidades e vitrine:** 16 cartões de produto, com link para a loja.
+6. **Números e lojas:** as 20 lojas, agrupadas por estado.
+
+![Linha do tempo horizontal](docs/img/historia.webp)
+
+![Vitrine de produtos](docs/img/vitrine.webp)
+
+## Decisões
+
+- **Movimento com função.** A rolagem conduz a narrativa em poucos momentos, sem fade genérico em cada bloco.
+- **Uma só fonte de rolagem.** Lenis e GSAP ScrollTrigger rodam no mesmo ticker, e a rolagem não é sequestrada.
+- **Expansão por `clip-path`.** A foto já está no tamanho final e é só recortada, sem mudar o layout nem ampliar a imagem.
+- **Acessibilidade.** Com `prefers-reduced-motion`, as seções fixadas viram conteúdo estático e a linha do tempo vira uma lista vertical.
+
+As regras de design estão no [DESIGN.md](DESIGN.md).
+
+## Tecnologias
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis e Vitest.
+
+## Rodar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Comando | O que faz |
+| --- | --- |
+| `npm run build` | Gera a versão de produção |
+| `npm test` | Confere os dados e as imagens |
+| `npm run lint` | Roda o ESLint |
+| `npm run assets` | Baixa as fotos originais e gera os `.webp` de `public/img` |
